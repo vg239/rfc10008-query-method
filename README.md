@@ -13,59 +13,32 @@ How discovery, subscribe, trigger, and notification fit together:
 ```mermaid
 sequenceDiagram
     autonumber
-    participant C as Client<br/>client.js
-    participant S as Server<br/>server.js
-    participant State as /counter state
-    participant Subs as subscribers
+    participant C as Client
+    participant S as Server
+    participant State as CounterState
+    participant Subs as Subscribers
 
-    Note over C,S: 1. Discovery
+    Note over C,S: Discovery
     C->>S: HEAD /counter
-    S-->>C: Accept-Query: application/events+json
+    S-->>C: Accept-Query application/events+json
 
-    Note over C,S: 2. Subscribe (QUERY stream opens)
-    C->>S: QUERY /counter<br/>body: state + events
+    Note over C,S: Subscribe QUERY stream opens
+    C->>S: QUERY /counter with state and events
     S->>Subs: register callback
-    S-->>C: Part 1: representation { value: 0 }
+    S-->>C: Part 1 representation value 0
 
-    Note over C,S: 3. Trigger (separate request)
-    C->>S: POST /counter { delta: 1 }
-    S->>State: value = 1
-    S->>Subs: notify()
-    S-->>C: Part 2: notification on open stream
-    S-->>C: POST response { value: 1 }
+    Note over C,S: Trigger separate request
+    C->>S: POST /counter delta 1
+    S->>State: value becomes 1
+    S->>Subs: notify
+    S-->>C: Part 2 notification on stream
+    S-->>C: POST response value 1
 
-    Note over C,S: 4. Stream ends
-    S-->>C: --eq-boundary--
+    Note over C,S: Stream ends
+    S-->>C: multipart boundary end
 ```
 
 **Run it:** [`examples/counter/server.js`](examples/counter/server.js) + [`examples/counter/client.js`](examples/counter/client.js). Wire payloads: [`examples/counter/payloads/`](examples/counter/payloads/).
-
----
-
-## Files in this repo
-
-| What | Path |
-|------|------|
-| Counter Example server | [`examples/counter/server.js`](examples/counter/server.js) |
-| Counter Example client | [`examples/counter/client.js`](examples/counter/client.js) |
-| All mermaid diagrams | [`examples/counter/DIAGRAMS.md`](examples/counter/DIAGRAMS.md) |
-| Payload walkthrough | [`examples/counter/payloads/README.md`](examples/counter/payloads/README.md) |
-| Counter Example readme | [`examples/counter/README.md`](examples/counter/README.md) |
-
-### Payload files (read in order)
-
-| Step | File |
-|------|------|
-| GET state | [`00-get-state-response.json`](examples/counter/payloads/00-get-state-response.json) |
-| Discovery request | [`01-discovery-request.http`](examples/counter/payloads/01-discovery-request.http) |
-| Discovery response | [`01-discovery-response.http`](examples/counter/payloads/01-discovery-response.http) |
-| QUERY subscribe | [`02-query-subscribe-request.http`](examples/counter/payloads/02-query-subscribe-request.http) |
-| QUERY response headers | [`02-query-subscribe-response-headers.http`](examples/counter/payloads/02-query-subscribe-response-headers.http) |
-| Representation part | [`03-representation-part.txt`](examples/counter/payloads/03-representation-part.txt) |
-| POST trigger | [`04-post-trigger-request.http`](examples/counter/payloads/04-post-trigger-request.http) |
-| POST response | [`04-post-trigger-response.json`](examples/counter/payloads/04-post-trigger-response.json) |
-| Notification part | [`05-notification-part.txt`](examples/counter/payloads/05-notification-part.txt) |
-| Stream end | [`06-stream-end.txt`](examples/counter/payloads/06-stream-end.txt) |
 
 ---
 
@@ -108,21 +81,24 @@ The Counter Example implements a minimal subset at `/counter`:
 
 ```mermaid
 flowchart TB
-    subgraph L2["Layer 2: Events Query (CxRes/events-query)"]
+    subgraph L2["Layer 2 Events Query"]
         EQ["Events Query Protocol"]
-        D["Discovery via Accept-Query"]
-        S["Subscription body: state + events"]
-        E["Events header: duration"]
-        M["Response stream: multipart/mixed"]
-        EQ --> D & S & E & M
+        D["Discovery Accept-Query"]
+        S["Subscription state and events"]
+        E["Events header duration"]
+        M["Response stream multipart"]
+        EQ --> D
+        EQ --> S
+        EQ --> E
+        EQ --> M
     end
 
-    subgraph L1["Layer 1: HTTP QUERY (RFC 10008)"]
-        Q["QUERY method: safe, idempotent, has body"]
+    subgraph L1["Layer 1 HTTP QUERY RFC 10008"]
+        Q["QUERY safe idempotent body"]
     end
 
     subgraph L0["Existing HTTP"]
-        H["GET, POST, PUT, PATCH, DELETE, HEAD"]
+        H["GET POST PUT PATCH DELETE HEAD"]
     end
 
     L2 --> L1 --> L0
@@ -188,11 +164,11 @@ Implementation: [`handleQuery()`](examples/counter/server.js) in [`server.js`](e
 
 ```mermaid
 flowchart TB
-    RESP["200 OK multipart/mixed boundary eq-boundary"]
+    RESP["200 OK multipart mixed"]
 
-    RESP --> P1["Part 1: representation"]
-    RESP --> P2["Part 2: notification"]
-    RESP --> END["--eq-boundary--"]
+    RESP --> P1["Part 1 representation"]
+    RESP --> P2["Part 2 notification"]
+    RESP --> END["stream boundary end"]
 
     P1 --> P1B["03-representation-part.txt"]
     P2 --> P2B["05-notification-part.txt"]
