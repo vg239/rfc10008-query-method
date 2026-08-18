@@ -1,0 +1,5 @@
+# Generated / OS
+node_modules/
+.DS_Store
+.idea/
+.vscode/

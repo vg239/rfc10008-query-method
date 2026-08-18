@@ -1,0 +1,13 @@
+--eq-boundary
+Content-Type: application/json
+Content-Length: 156
+
+{
+  "published": "2026-08-18T10:00:05.124Z",
+  "event-id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "type": "update",
+  "data": {
+    "method": "POST",
+    "newValue": 1
+  }
+}

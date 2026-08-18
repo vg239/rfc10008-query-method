@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+Accept-Query: application/events+json
+
+{
+  "value": 0,
+  "updatedAt": "2026-08-18T10:00:00.000Z"
+}

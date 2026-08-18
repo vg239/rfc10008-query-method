@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Accept-Query: application/events+json
+Events: duration=30
+Incremental: ?1
+Content-Type: multipart/mixed; boundary="eq-boundary"
+Transfer-Encoding: chunked
+Cache-Control: no-cache

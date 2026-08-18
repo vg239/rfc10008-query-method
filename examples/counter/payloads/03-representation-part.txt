@@ -1,0 +1,5 @@
+--eq-boundary
+Content-Type: application/json
+Content-Length: 52
+
+{"value":0,"updatedAt":"2026-08-18T10:00:00.000Z"}

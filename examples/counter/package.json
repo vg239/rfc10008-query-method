@@ -1,0 +1,11 @@
+{
+  "name": "events-query-minimal-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Events Query example — zero dependencies",
+  "type": "module",
+  "scripts": {
+    "server": "node server.js",
+    "client": "node client.js"
+  }
+}

@@ -1,0 +1,7 @@
+POST /counter HTTP/1.1
+Host: localhost:3456
+Content-Type: application/json
+
+{
+  "delta": 1
+}

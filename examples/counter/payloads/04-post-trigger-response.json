@@ -1,0 +1,7 @@
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "value": 1,
+  "updatedAt": "2026-08-18T10:00:05.123Z"
+}
