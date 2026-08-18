@@ -1,6 +1,6 @@
 # RFC 10008 QUERY Counter Example
 
-Handoff for understanding how the HTTP `QUERY` method works and how this repo applies the [Events Query protocol](https://github.com/CxRes/events-query).
+Minimal demo of the HTTP `QUERY` method ([RFC 10008](https://www.rfc-editor.org/rfc/rfc10008)) and the [Events Query protocol](https://github.com/CxRes/events-query).
 
 One `QUERY` request to `/counter` returns the current value, then live notifications when it changes.
 
@@ -167,7 +167,7 @@ flowchart TB
 
 ---
 
-## Run the example
+## Run
 
 ```bash
 cd examples/counter
@@ -195,7 +195,7 @@ examples/counter/
 
 ## Payload files
 
-Read `examples/counter/payloads/README.md` for the full walkthrough.
+See `examples/counter/payloads/README.md` for the full walkthrough.
 
 | Step | Files |
 |------|-------|
@@ -208,19 +208,8 @@ Read `examples/counter/payloads/README.md` for the full walkthrough.
 
 ---
 
-## Shareable handoff document
-
-A PDF and DOCX version of this guide (with diagrams) is in the `pdf/` folder:
-
-- `pdf/handoff.pdf`
-- `pdf/handoff.docx`
-
-Regenerate: `bash scripts/generate-handoff.sh`
-
----
-
 ## Links
 
 - [RFC 10008 HTTP QUERY](https://www.rfc-editor.org/rfc/rfc10008)
-- [CxRes/events-query (draft spec)](https://github.com/CxRes/events-query)
-- [Events Query draft on datatracker](https://datatracker.ietf.org/doc/html/draft-gupta-httpapi-events-query)
+- [CxRes/events-query](https://github.com/CxRes/events-query)
+- [Events Query draft](https://datatracker.ietf.org/doc/html/draft-gupta-httpapi-events-query)

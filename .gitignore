@@ -4,6 +4,6 @@ node_modules/
 .DS_Store
 .idea/
 .vscode/
-
-# Keep pdf/ shareable outputs tracked
-pdf/*.tmp
+pdf/
+*.pdf
+*.docx
