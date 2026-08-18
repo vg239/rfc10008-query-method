@@ -1,10 +1,10 @@
-# Counter example — payload walkthrough
+# Counter example: payload walkthrough
 
-Read these files **in order** while following diagram §2 in `docs/diagrams/DIAGRAMS.md`.
+Read these files **in order** while following diagram 2 in `../DIAGRAMS.md`.
 
 ---
 
-## Step 0 — Normal GET (optional baseline)
+## Step 0: Normal GET (optional baseline)
 
 **Request:** `GET /counter`
 
@@ -19,7 +19,7 @@ Read these files **in order** while following diagram §2 in `docs/diagrams/DIAG
 
 ---
 
-## Step 1 — Discovery
+## Step 1: Discovery
 
 **Request:** `01-discovery-request.http`
 
@@ -39,7 +39,7 @@ Meaning: this resource supports Events Query with `application/events+json` subs
 
 ---
 
-## Step 2 — Subscribe (QUERY)
+## Step 2: Subscribe (QUERY)
 
 **Request:** `02-query-subscribe-request.http`
 
@@ -75,7 +75,7 @@ Transfer-Encoding: chunked
 
 ---
 
-## Step 3 — Representation (Part 1 on stream)
+## Step 3: Representation (Part 1 on stream)
 
 **Body chunk:** `03-representation-part.txt`
 
@@ -90,7 +90,7 @@ Client now has current state. Connection stays open.
 
 ---
 
-## Step 4 — Trigger event (separate HTTP request)
+## Step 4: Trigger event (separate HTTP request)
 
 Someone (or another terminal) updates the resource:
 
@@ -113,11 +113,11 @@ Content-Type: application/json
 }
 ```
 
-Internally the server calls `notify()` → all QUERY subscribers get a new stream part.
+Internally the server calls `notify()` and all QUERY subscribers get a new stream part.
 
 ---
 
-## Step 5 — Notification (Part 2 on stream)
+## Step 5: Notification (Part 2 on stream)
 
 **Body chunk:** `05-notification-part.txt`
 
@@ -142,7 +142,7 @@ Internally the server calls `notify()` → all QUERY subscribers get a new strea
 
 ---
 
-## Step 6 — Stream end
+## Step 6: Stream end
 
 **Body chunk:** `06-stream-end.txt`
 
@@ -157,9 +157,9 @@ Stream closes after `duration` expires or client disconnects.
 ## Summary
 
 ```
-HEAD     → discover Accept-Query
-QUERY    → Part 1: representation + keep connection open
-POST     → triggers event (separate request)
+HEAD     -> discover Accept-Query
+QUERY    -> Part 1: representation + keep connection open
+POST     -> triggers event (separate request)
            Part 2: notification on open QUERY stream
---end--  → stream closes
+--end--  -> stream closes
 ```

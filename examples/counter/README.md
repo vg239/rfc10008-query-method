@@ -1,4 +1,4 @@
-# Counter Example — Events Query
+# Counter Example: Events Query
 
 Minimal zero-dependency Node.js demo. Shows discovery, QUERY subscription, and live notifications.
 
@@ -9,7 +9,7 @@ cd examples/counter
 node server.js    # terminal 1
 node client.js    # terminal 2
 
-# terminal 3 — trigger an event
+# terminal 3: trigger an event
 curl -X POST http://localhost:3456/counter \
   -H 'Content-Type: application/json' \
   -d '{"delta": 1}'
@@ -17,7 +17,7 @@ curl -X POST http://localhost:3456/counter \
 
 ## Payload files
 
-Exact wire-format for each step — read in order:
+Exact wire-format for each step. Read in order:
 
 | # | File | Step |
 |---|------|------|
@@ -34,7 +34,7 @@ Exact wire-format for each step — read in order:
 
 ## Diagrams
 
-See `DIAGRAMS.md` in this folder — especially diagram **§2** (full sequence with payloads).
+See `DIAGRAMS.md` in this folder. Diagram 2 shows the full sequence with payloads.
 
 ## What is the "event"?
 
